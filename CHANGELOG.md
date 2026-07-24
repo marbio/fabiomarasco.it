@@ -14,11 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CHANGELOG.md` following Keep a Changelog conventions
 - `.github/copilot-instructions.md` pointing to `AGENTS.md` for GitHub Copilot context
 - `.github/skills/commit-changelog` skill for generating Conventional Commit messages and updating the changelog
-
-### Added
-
 - Tech stack section on home page displaying React, Next.js, TypeScript, Node.js, Vue.js, Angular, and SCSS with brand colors
 - Two new MDX articles: "La differenza tra Graceful Degradation e Progressive Enhancement" and "I professionisti del web: le figure identificate"
+- `components/particles-background.tsx` — animated canvas component with moving orange dots (`#ff6900`) scoped to the hero section, implemented with native Canvas API and `requestAnimationFrame` (no external dependencies)
 
 ### Changed
 
@@ -28,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Vedi tutti gli articoli" link moved below the articles box instead of inline with the section title
 - Replaced all internal `<a href>` navigation with `<Link>` from `next/link` in home page
 - Added fourth experience entry (SCAI Lab Srl, 2012–2016) to the experience timeline
+- Hero section restructured: full-width `relative overflow-hidden` wrapper contains the canvas, inner `max-w-6xl` div constrains the text content — particles now extend edge-to-edge across the viewport
 
 ## [1.0.0] - 2026-07-24
 
