@@ -1,0 +1,57 @@
+---
+title: "La differenza tra Graceful Degradation e Progressive Enhancement"
+date: "2013-12-02"
+excerpt: "Due approcci diversi per affrontare lo stesso problema: garantire un'esperienza web usabile su tutti i browser, dai più moderni ai più datati."
+categories: ["Sviluppo web"]
+---
+
+Si tratta di due diversi approcci per lo sviluppo lato front-end di siti e applicazioni web.
+
+Con così tanti browser disponibili per gli utenti, l'interfaccia e l'esperienza di un sito web difficilmente sono identiche su tutti. Per tenere conto di queste differenze, gli sviluppatori devono scegliere tra graceful degradation e progressive enhancement per consentire al sito di essere usabile sia su browser moderni che su quelli datati.
+
+## Graceful Degradation
+
+**Graceful degradation** — letteralmente "degradazione graduale" — è una metodologia di sviluppo che prevede di costruire un'esperienza utente di alto livello per i browser moderni, garantendo al contempo che le funzionalità degradino in maniera graduale sui browser più vecchi.
+
+Questo livello più basso non sarà necessariamente piacevole da navigare, ma fornisce comunque le funzionalità essenziali senza interrompere o alterare il flusso di utilizzo del sito.
+
+In pratica: si parte dal massimo e si scende verso il minimo accettabile.
+
+**Quando si usa:** quando si sviluppa un'applicazione pensata per browser moderni e si vuole comunque garantire una fruibilità di base sui browser legacy.
+
+## Progressive Enhancement
+
+**Progressive enhancement** — letteralmente "aumento progressivo" — è un approccio simile ma con una filosofia opposta. Si inizia stabilendo un livello base di esperienza utente che tutti i browser possono fornire, e si aggiungono progressivamente funzionalità avanzate per i browser che le supportano.
+
+In pratica: si parte dal minimo funzionante e si sale verso l'esperienza ottimale.
+
+**Quando si usa:** quando si vuole garantire accessibilità e usabilità universale fin dall'inizio, arricchendo l'esperienza solo dove possibile.
+
+## A confronto
+
+| | Graceful Degradation | Progressive Enhancement |
+|---|---|---|
+| **Punto di partenza** | Esperienza completa | Esperienza base |
+| **Direzione** | Dal massimo al minimo | Dal minimo al massimo |
+| **Focus** | Browser moderni | Universalità |
+| **Rischio** | Esperienza degradata sui vecchi browser | Esperienza ridotta sui moderni se non gestita |
+
+## Feature Detection
+
+Indipendentemente dall'approccio scelto, un passaggio fondamentale è rilevare quali funzionalità HTML5 e CSS3 sono effettivamente supportate dal browser dell'utente.
+
+Librerie come [Modernizr](https://modernizr.com/) permettono di testare il supporto alle nuove tecnologie e di fornire fallback per i browser che non le supportano, rendendo entrambi gli approcci più precisi ed efficaci.
+
+```js
+if (Modernizr.flexbox) {
+  // usa flexbox
+} else {
+  // fallback float-based layout
+}
+```
+
+## Quale scegliere?
+
+Non esiste una risposta universale. La scelta dipende dal contesto del progetto, dal pubblico di riferimento e dai requisiti di accessibilità.
+
+In generale, il **progressive enhancement** è considerato l'approccio più robusto e inclusivo: garantisce che il contenuto sia accessibile a tutti, indipendentemente dal browser o dal dispositivo, e aggiunge valore dove possibile.

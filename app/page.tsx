@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiVuedotjs } from "react-icons/si";
+import Link from "next/link";
+import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiVuedotjs, SiAngular, SiSass } from "react-icons/si";
 import { HiOutlineCube, HiOutlineSparkles, HiOutlineCommandLine, HiOutlineArrowsPointingOut } from "react-icons/hi2";
 import { MdAccessibility } from "react-icons/md";
 import { TbGauge } from "react-icons/tb";
@@ -17,7 +18,8 @@ const currentlyLearning = [
 const experiences = [
   { role: "Senior Front-End Engineer", company: "GFT Italia", period: "2023 - Oggi" },
   { role: "Senior Front-End Developer", company: "Gruppo SCAI", period: "2016 - 2023" },
-  { role: "Web Developer", company: "Eurokidee S.r.l.", period: "2008 - 2012" },
+  { role: "Front-End Developer", company: "SCAI Lab Srl", period: "2012 - 2016" },
+  { role: "Web Developer", company: "Eurokidee Srl", period: "2008 - 2012" },
 ];
 
 const techStack = [
@@ -26,6 +28,8 @@ const techStack = [
   { icon: SiTypescript, label: "TypeScript", color: "#3178C6" },
   { icon: SiNodedotjs, label: "Node.js", color: "#339933" },
   { icon: SiVuedotjs, label: "Vue.js", color: "#4FC08D" },
+  { icon: SiAngular, label: "Angular", color: "#DD0031" },
+  { icon: SiSass, label: "SCSS", color: "#CC6699" },
 ];
 
 const stats = [
@@ -72,8 +76,8 @@ export default async function Home() {
           <h2 className="text-4xl font-bold tracking-tight text-zinc-950">
             Progetto applicazioni web scalabili, accessibili e ad alte prestazioni<span className="text-orange-500">.</span>
           </h2>
-          <p className="text-xl leading-8 text-zinc-600 font-serif">Aiuto team e aziende a realizzare esperienze digitali di qualità, attraverso architetture solide, attenzione all'accessibilità e una forte focalizzazione sulle performance.</p>
-             {/**
+          <p className="text-xl leading-8 text-zinc-600 font-serif">Aiuto team e aziende a realizzare esperienze digitali di qualità, attraverso architetture solide, attenzione all&apos;accessibilità e una forte focalizzazione sulle performance.</p>
+          {/**
           <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
             <a
               className="group flex h-12 w-full items-center justify-center gap-2 rounded-md bg-accent px-5 text-background transition-colors hover:bg-[#383838]"
@@ -84,7 +88,7 @@ export default async function Home() {
             </a>
           </div>
               */}
-   {/**
+          {/**
           <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:items-center">
             <span className="text-s text-zinc-600 shrink-0 mb-4 sm:mb-0">Tecnologie principali: </span>
             <ul className="flex flex-wrap justify-center gap-4 sm:justify-start">
@@ -102,7 +106,7 @@ export default async function Home() {
         </div>
         {/** Cards Section */}
         <div className="mt-32 w-full grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: Icon, title, description, features, href }) => (
+          {services.map(({ icon: Icon, title, description, features }) => (
             <div key={title} className="flex flex-col gap-4 rounded-lg border border-zinc-200 bg-white p-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50">
@@ -135,6 +139,18 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        {/** Tech Stack Section */}
+        <div className="mt-32 w-full flex flex-col gap-4">
+          <h2 className="text-xl font-semibold text-zinc-950">Tech stack<span className="text-orange-500">.</span></h2>
+          <div className="flex flex-wrap gap-3">
+            {techStack.map(({ icon: Icon, label, color }) => (
+              <div key={label} className="flex items-center gap-2.5 rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-700">
+                <Icon style={{ color }} className="h-5 w-5 shrink-0" />
+                {label}
+              </div>
+            ))}
+          </div>
+        </div>
         {/** Esperienza + Articoli Section */}
         <div className="mt-32 w-full grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Esperienza */}
@@ -157,23 +173,18 @@ export default async function Home() {
                   <span className="shrink-0 text-sm text-zinc-400 mt-0.5">{period}</span>
                 </div>
               ))}
-              <a href="/about" className="mt-2 flex items-center gap-1 text-sm font-medium text-orange-500 hover:gap-2 transition-all">
+              <Link href="/about" className="mt-2 flex items-center gap-1 text-m font-medium text-orange-500 hover:gap-2 transition-all">
                 Vedi il percorso completo <FiArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
 
           {/* Articoli in evidenza */}
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-zinc-950">Articoli in evidenza<span className="text-orange-500">.</span></h2>
-              <a href="/articoli" className="flex items-center gap-1 text-sm font-medium text-orange-500 hover:gap-2 transition-all">
-                Vedi tutti gli articoli <FiArrowRight className="h-4 w-4" />
-              </a>
-            </div>
+            <h2 className="text-xl font-semibold text-zinc-950">Articoli in evidenza<span className="text-orange-500">.</span></h2>
             <div className="flex flex-col rounded-lg border border-zinc-200 bg-white overflow-hidden">
               {articles.map(({ slug, title, categories, readingTime }, index) => (
-                <a key={slug} href={`/articoli/${slug}`} className={`flex items-center gap-4 px-4 py-3 hover:bg-zinc-50 transition-colors ${index < articles.length - 1 ? "border-b border-zinc-200" : ""}`}>
+                <Link key={slug} href={`/articoli/${slug}`} className={`flex items-center gap-4 px-4 py-3 hover:bg-zinc-50 transition-colors ${index < articles.length - 1 ? "border-b border-zinc-200" : ""}`}>
                   <div className="h-14 w-20 shrink-0 rounded bg-zinc-900 flex items-center justify-center overflow-hidden">
                     <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">{categories[0] ?? ""}</span>
                   </div>
@@ -181,9 +192,12 @@ export default async function Home() {
                     <span className="text-m font-medium text-zinc-950 leading-snug line-clamp-2">{title}</span>
                     <span className="text-sm text-zinc-400">{categories[0] ?? ""} · {readingTime} min di lettura</span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
+            <Link href="/articoli" className="flex items-center gap-1 text-m font-medium text-orange-500 hover:gap-2 transition-all">
+              Vedi tutti gli articoli <FiArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
         {/** Currently Learning Section */}
