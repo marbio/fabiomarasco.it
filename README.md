@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# fabiomarasco.it
 
-## Getting Started
+Sito web personale e blog di Fabio Marasco. Costruito con Next.js 16 App Router, Tailwind CSS v4 e MDX.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** — App Router, Static Site Generation
+- **Tailwind CSS v4** — configurazione via CSS variables in `app/globals.css` (nessun `tailwind.config.js`)
+- **MDX** — articoli scritti in Markdown/MDX con `next-mdx-remote`
+- **TypeScript** — strict mode abilitato
+- **pnpm** — package manager
+
+## Comandi
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev      # server di sviluppo su http://localhost:3000
+pnpm build    # build di produzione
+pnpm start    # avvia la build di produzione
+pnpm lint     # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struttura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/                        # Pagine Next.js App Router
+  layout.tsx                # Layout radice (Header + Footer, Google Fonts)
+  page.tsx                  # Home page
+  about/page.tsx            # Pagina about/curriculum
+  articoli/page.tsx         # Lista articoli
+  articoli/[slug]/page.tsx  # Articolo singolo (SSG)
+components/
+  header.tsx                # Navigazione sticky
+  footer.tsx                # Link social (LinkedIn, GitHub, Email)
+content/
+  articoli/                 # File MDX degli articoli
+lib/
+  articles.ts               # getArticles(), getArticleSlugs()
+  mdx-components.tsx        # Componenti MDX per il rendering degli articoli
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Aggiungere un articolo
 
-## Learn More
+1. Crea `content/articoli/<slug>.mdx` con il frontmatter:
 
-To learn more about Next.js, take a look at the following resources:
+```mdx
+---
+title: "Titolo dell'articolo"
+date: "YYYY-MM-DD"
+excerpt: "Breve descrizione."
+categories: ["Categoria"]
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Testo dell'articolo in Markdown/MDX...
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Lo slug viene derivato dal nome del file. Non serve modificare nessun altro file — `generateStaticParams()` lo rileva automaticamente.
+3. Il tempo di lettura viene calcolato automaticamente (÷ 200 parole/min).
 
-## Deploy on Vercel
+## Font
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Caricati via `next/font/google` e disponibili come CSS variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Font | Utilizzo |
+|---|---|---|
+| `--font-sans` | Inter | UI, titoli |
+| `--font-serif` | PT Serif | Corpo degli articoli |
+| `--font-mono` | IBM Plex Mono | Blocchi di codice |
+
