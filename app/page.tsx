@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ParticlesBackground from "@/components/particles-background";
 import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiVuedotjs, SiAngular, SiSass } from "react-icons/si";
 import { HiOutlineCube, HiOutlineSparkles, HiOutlineCommandLine, HiOutlineArrowsPointingOut } from "react-icons/hi2";
 import { MdAccessibility } from "react-icons/md";
@@ -66,10 +67,11 @@ const services = [
 export default async function Home() {
   const articles = getArticles().slice(0, 3);
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
-      <main className="flex flex-1 w-full max-w-6xl flex-col items-center justify-between py-24 px-8 bg-zinc-50 sm:items-start">
+    <main className="justify-center bg-zinc-50 ">
+      <div className="relative overflow-hidden w-full">
+        <ParticlesBackground />
         {/** Hero Section */}
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+        <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center gap-6 text-center sm:items-start sm:text-left py-32 px-8">
           <h1 className="max-w-xs text-l text-orange-500 uppercase leading-5 tracking-widest">
             Senior Front-end Engineer
           </h1>
@@ -77,33 +79,10 @@ export default async function Home() {
             Progetto applicazioni web scalabili, accessibili e ad alte prestazioni<span className="text-orange-500">.</span>
           </h2>
           <p className="text-xl leading-8 text-zinc-600 font-serif">Aiuto team e aziende a realizzare esperienze digitali di qualità, attraverso architetture solide, attenzione all&apos;accessibilità e una forte focalizzazione sulle performance.</p>
-          {/**
-          <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-            <a
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-md bg-accent px-5 text-background transition-colors hover:bg-[#383838]"
-              href="/about"
-            >
-              Scopri di più
-              <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-              */}
-          {/**
-          <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:items-center">
-            <span className="text-s text-zinc-600 shrink-0 mb-4 sm:mb-0">Tecnologie principali: </span>
-            <ul className="flex flex-wrap justify-center gap-4 sm:justify-start">
-              {techStack.map(({ icon: Icon, label, color }) => (
-                <li key={label} className="flex items-center gap-1.5 text-sm text-zinc-600">
-                  <Icon style={{ color }} className="w-5 h-5 shrink-0" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-          */}
-
-
         </div>
+      </div>
+      <div className="max-w-6xl w-full m-auto flex-col items-center justify-between sm:items-start pb-24 px-8">
+
         {/** Cards Section */}
         <div className="mt-32 w-full grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, description, features }) => (
@@ -212,7 +191,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
