@@ -18,12 +18,12 @@ export const mdxComponents: MDXComponents = {
     <ol className="list-decimal pl-6 mb-5 space-y-1">{children}</ol>
   ),
   code: ({ children }) => (
-    <code className="bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono">
+    <code className="bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded text-m font-mono">
       {children}
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="bg-zinc-100 rounded-lg p-4 overflow-x-auto mb-5 text-sm font-mono">
+    <pre className="bg-zinc-100 rounded-lg p-4 overflow-x-auto mb-5 text-m font-mono">
       {children}
     </pre>
   ),
@@ -39,7 +39,7 @@ export const mdxComponents: MDXComponents = {
   ),
   table: ({ children }) => (
     <div className="overflow-x-auto mb-5">
-      <table className="w-full text-sm border-collapse">{children}</table>
+      <table className="w-full text-m border-collapse">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead className="border-b border-zinc-200">{children}</thead>,

@@ -46,13 +46,13 @@ export default async function ArticoloPage({
     <main className="max-w-3xl mx-auto py-16 px-8">
       <Link
         href="/articoli"
-        className="text-sm text-zinc-400 hover:text-zinc-600 mb-10 block"
+        className="text-m text-zinc-400 hover:text-zinc-600 mb-10 block"
       >
         ← Articoli
       </Link>
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight">{data.title}</h1>
-        <div className="mt-3 text-sm text-zinc-400 flex gap-3">
+        <div className="mt-3 text-m text-zinc-400 flex gap-3">
           <span>{data.date}</span>
           {data.categories?.length > 0 && (
             <span>{data.categories.join(", ")}</span>

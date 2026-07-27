@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tech stack section on home page displaying React, Next.js, TypeScript, Node.js, Vue.js, Angular, and SCSS with brand colors
 - Two new MDX articles: "La differenza tra Graceful Degradation e Progressive Enhancement" and "I professionisti del web: le figure identificate"
 - `components/particles-background.tsx` — animated canvas component with moving orange dots (`#ff6900`) scoped to the hero section, implemented with native Canvas API and `requestAnimationFrame` (no external dependencies)
+- `components/section-title.tsx` to standardize section headings with shared typography and accent dot across pages
+- `components/section-separator.tsx` decorative divider component reused in About introduction
+- New "Corsi e Certificazioni" section in About with structured entries (issuer, dates, credential ID/link, and description)
+- New "AI nel workflow" section in About with dedicated narrative and professional AI capability tags
 
 ### Changed
 
@@ -27,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced all internal `<a href>` navigation with `<Link>` from `next/link` in home page
 - Added fourth experience entry (SCAI Lab Srl, 2012–2016) to the experience timeline
 - Hero section restructured: full-width `relative overflow-hidden` wrapper contains the canvas, inner `max-w-6xl` div constrains the text content — particles now extend edge-to-edge across the viewport
+- About page layout and content expanded: vertical reverse-chronological timeline, richer experience descriptions, stacked content flow (no side-by-side approach/CTA blocks), and updated contact copy
+- Home page "Tech stack" expanded with JavaScript, GraphQL, Webpack, Web Components, Docker, Git, Nuxt.js, CSS3, and HTML5 badges with brand colors
+- Home page section headings refactored to use shared `SectionTitle` component for consistency (Tech stack, Esperienza, Articoli in evidenza, Attualmente sto approfondendo)
+- Typographic scale updated from `text-sm` to `text-m` in key UI surfaces (home stats/cards, footer, article metadata, and MDX code/table rendering) for improved readability
+- Fixed employer typo in home experience list (`Eurokidee Srl` -> `Euroidee Srl`)
 
 ## [1.0.0] - 2026-07-24
 

@@ -9,7 +9,7 @@ export default function Footer() {
             href="https://www.linkedin.com/in/fabiomarasco"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-950"
+            className="flex items-center gap-2 text-m text-zinc-500 transition-colors hover:text-zinc-950"
           >
             <FiLinkedin className="h-4 w-4" />
             LinkedIn
@@ -18,20 +18,20 @@ export default function Footer() {
             href="https://github.com/fabiomarasco"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-950"
+            className="flex items-center gap-2 text-m text-zinc-500 transition-colors hover:text-zinc-950"
           >
             <FiGithub className="h-4 w-4" />
             GitHub
           </a>
           <a
             href="mailto:ciao@fabiomarasco.it"
-            className="flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-950"
+            className="flex items-center gap-2 text-m text-zinc-500 transition-colors hover:text-zinc-950"
           >
             <FiMail className="h-4 w-4" />
             Email
           </a>
         </nav>
-        <p className="text-sm text-zinc-400">
+        <p className="text-m text-zinc-400">
           © {new Date().getFullYear()} Fabio Marasco. Tutti i diritti riservati.
         </p>
       </div>

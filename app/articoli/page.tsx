@@ -25,7 +25,7 @@ export default function ArticoliPage() {
               <p className="text-zinc-600 mt-2 font-serif leading-7">
                 {article.excerpt}
               </p>
-              <div className="mt-3 text-sm text-zinc-400 flex gap-3">
+              <div className="mt-3 text-m text-zinc-400 flex gap-3">
                 <span>{article.date}</span>
                 {article.categories.length > 0 && (
                   <span>{article.categories.join(", ")}</span>
