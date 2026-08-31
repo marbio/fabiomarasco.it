@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "package": "next build && zip -r sito.zip out"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

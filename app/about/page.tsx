@@ -126,7 +126,7 @@ const certifications = [
 
 export default function About() {
   return (
-    <div className="flex flex-col flex-1 bg-zinc-50 font-sans">
+    <main className="flex flex-col flex-1 bg-zinc-50 font-sans">
 
       {/** Hero with particles */}
       <div className="relative overflow-hidden w-full">
@@ -318,7 +318,7 @@ export default function About() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="mailto:ciao@fabiomarasco.it"
+              href="mailto:info@fabiomarasco.it"
               className="flex items-center gap-2 rounded-md bg-orange-500 px-5 py-3 text-m font-medium text-white transition-colors hover:bg-orange-600"
             >
               <FiMail className="h-4 w-4" />
@@ -337,6 +337,6 @@ export default function About() {
         </div>
 
       </main>
-    </div>
+    </main>
   );
 }

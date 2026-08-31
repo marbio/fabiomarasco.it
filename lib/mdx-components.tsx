@@ -1,14 +1,15 @@
 import type { MDXComponents } from "mdx/types";
+import Image from "next/image";
 
 export const mdxComponents: MDXComponents = {
   h1: ({ children }) => (
     <h1 className="text-3xl font-semibold tracking-tight mb-6">{children}</h1>
   ),
   h2: ({ children }) => (
-    <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-4">{children}</h2>
+    <h2 className="text-2xl font-sans font-semibold tracking-tight mt-10 mb-4">{children}</h2>
   ),
   h3: ({ children }) => (
-    <h3 className="text-xl font-semibold mt-8 mb-3">{children}</h3>
+    <h3 className="text-xl font-sans font-semibold mt-8 mb-3">{children}</h3>
   ),
   p: ({ children }) => <p className="mb-5 leading-8">{children}</p>,
   ul: ({ children }) => (
@@ -48,5 +49,15 @@ export const mdxComponents: MDXComponents = {
   ),
   td: ({ children }) => (
     <td className="py-2 px-3 border-b border-zinc-100 text-zinc-600">{children}</td>
+  ),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  img: (props: any) => (
+    <Image
+      {...props}
+      alt={props.alt || ""}
+      width={800}
+      height={450}
+      style={{ width: '100%', height: 'auto' }}
+    />
   ),
 };

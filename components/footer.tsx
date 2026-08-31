@@ -15,7 +15,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://github.com/fabiomarasco"
+            href="https://github.com/marbio"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-m text-zinc-500 transition-colors hover:text-zinc-950"
@@ -24,7 +24,7 @@ export default function Footer() {
             GitHub
           </a>
           <a
-            href="mailto:ciao@fabiomarasco.it"
+            href="mailto:info@fabiomarasco.it"
             className="flex items-center gap-2 text-m text-zinc-500 transition-colors hover:text-zinc-950"
           >
             <FiMail className="h-4 w-4" />

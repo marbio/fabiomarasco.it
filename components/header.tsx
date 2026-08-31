@@ -12,7 +12,7 @@ export default function Header() {
       <div className="max-w-6xl mx-auto px-8 h-14 flex items-center justify-between">
         <Link
           href="/"
-          className="text-2xl font-semibold leading-10 tracking-tight text-black flex items-center gap-1.5"
+          className="text-s md:text-2xl font-semibold leading-10 tracking-tight text-black flex items-center gap-1.5"
         >
           Fabio Marasco
           <span className="inline-block w-2 h-2 bg-orange-500 rounded-full mt-0.5 " />
@@ -23,9 +23,9 @@ export default function Header() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="text-zinc-600 hover:text-zinc-900 transition-colors"
+                  className="text-xs md:text-base text-zinc-700 hover:text-zinc-900 transition-colors"
                 >
-                  {label}
+                  {label}<span className="text-orange-500">.</span>
                 </Link>
               </li>
             ))}

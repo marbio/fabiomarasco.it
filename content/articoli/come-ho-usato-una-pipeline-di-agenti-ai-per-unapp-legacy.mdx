@@ -1,0 +1,239 @@
+---
+title: "Come ho usato una pipeline di agenti AI per ricostruire un'app legacy in modo CMS-driven"
+excerpt: "Workflow AI per una migrazione legacy Next.js orientata alla separazione tra backend, CMS e presentazione."
+categories: ["AI","Legacy Migration", "Headless CMS","Software Architecture"]
+date: "2026-08-07"
+---
+
+> Questo approccio riguarda una migrazione a cui sto lavorando. Le considerazioni che seguono riguardano il metodo e non dettagli specifici del progetto.
+
+Il contesto è una migrazione da **Next.js 12 / React 17 / Pages Router** (stack ormai datato) verso una nuova architettura basata su **Next.js 16, React 19, App Router, TypeScript strict e React Compiler**.
+
+A prima vista potrebbe sembrare una migrazione tecnologica. In realtà, il problema principale non era aggiornare framework e librerie.
+
+Il vero problema era che, nel sistema legacy, molti componenti mescolavano responsabilità diverse:
+
+- dati provenienti dal backend
+- contenuti editoriali gestiti dal CMS
+- logica di trasformazione
+- presentazione
+
+Finché questi confini rimangono sfumati, cambiare stack non elimina davvero il debito tecnico: lo sposta semplicemente in un progetto più moderno.
+
+Uno degli obiettivi principali della migrazione è stato quindi ricostruire questi confini in modo esplicito.
+
+Un passaggio preliminare importante è stato il recupero del design system esistente.
+
+La vecchia applicazione consumava una UI library pubblicata come pacchetto npm da un repository dedicato. In una fase iniziale l'ho portata direttamente all'interno del nuovo progetto, aggiornando componenti e dipendenze per React 19 e rimuovendo la necessità di versionare e pubblicare un pacchetto separato.
+
+_Anche questo passaggio, tra l'altro, l'ho gestito con un workflow di agenti separato: rapido e diretto._
+
+Il risultato è una libreria UI puramente presentazionale, che rappresenta il livello più esterno dell'architettura e che non conosce nulla di backend, CMS o logiche di integrazione.
+
+## L'approccio
+
+Con questa base pronta, la domanda è diventata:
+
+**Come ricostruire i blocchi funzionali della vecchia applicazione preservando una separazione netta tra dati, contenuti e presentazione?**
+
+Per affrontare il problema ho definito una pipeline di agenti AI specializzati, ma il punto importante non è l'uso degli agenti in sé, bensì che ogni fase produca un artefatto esplicito e verificabile che diventa il contratto per la fase successiva.
+
+Invece di passare direttamente dal requisito al codice, il processo attraversa una serie di rappresentazioni intermedie: analisi del comportamento, classificazione delle sorgenti dati, definizione dei modelli, progettazione dei contenuti CMS, costruzione del ViewModel e infine implementazione.
+
+Ogni artefatto rende esplicita una decisione che altrimenti rimarrebbe implicita nel codice finale.
+
+Questo approccio ha un vantaggio importante: gli errori vengono intercettati nel punto in cui vengono introdotti.
+
+Se la classificazione delle sorgenti dati è sbagliata, il problema emerge prima di progettare il CMS.
+
+Se il ViewModel non rappresenta correttamente il dominio, il problema emerge prima di generare il componente.
+
+Non è necessario arrivare alla UI funzionante per accorgersi che una decisione architetturale era stata presa male.
+
+In altre parole, ogni fase riduce l'ambiguità e aumenta il livello di formalizzazione del problema.
+
+La generazione del codice diventa quindi una conseguenza di decisioni già validate, non il momento in cui quelle decisioni vengono prese.
+
+Questo è probabilmente l'aspetto più interessante dell'intero processo: il codice non è più il luogo in cui architettura, integrazione e modellazione si mescolano tra loro.
+
+Diventa invece l'implementazione finale di una serie di contratti definiti e verificati in precedenza.
+
+## La pipeline
+
+![Workflow Agenti AI per migrazione Next.js](/articoli/workflow_ai_migration.png)
+
+### 1 - Analisi del blocco legacy
+
+(o del brief, se il componente è nuovo)
+
+Vengono identificati:
+
+- dati utilizzati
+- endpoint coinvolti
+- contenuti CMS necessari
+- stati e varianti
+
+L'obiettivo non è copiare il codice esistente, ma comprenderne il comportamento.
+
+### 2 - Definizione dei confini dei dati
+
+Il blocco viene classificato come:
+
+- backend-driven
+- CMS-driven
+- misto
+
+Per ogni sorgente vengono definiti DTO tipizzati.
+
+Successivamente tutto converge in un singolo ViewModel, che rappresenta il contratto consumato dalla UI.
+
+Da quel momento il componente non sa più:
+
+- da dove arrivano i dati
+- come vengono recuperati
+- quale sistema li ha prodotti
+
+Conosce esclusivamente il ViewModel.
+
+### 3 - Progettazione del modello editoriale
+
+Quando necessario vengono definiti:
+
+- content-type Strapi v5
+- componenti CMS
+- query e populate
+- tipi TypeScript derivati
+
+### 4 - Generazione del componente
+
+Il componente viene costruito utilizzando:
+
+- Server Components (fetch server-side nativo di Next.js 16, niente client-side)
+- Mapper DTO → ViewModel
+- Componenti del design system (UI-library inlined)
+
+### 5 - Integrazione nel catalogo demo
+
+Ogni blocco viene registrato in una pagina showcase dedicata, così da poter essere verificato e ispezionato immediatamente.
+
+### 6 - Revisione automatica
+
+Una fase finale fa una verifica di conformità:
+
+- confini rispettati
+- tipizzazione corretta
+- pattern React 19
+- convenzioni del progetto
+
+Gli agenti AI accelerano l'esecuzione di questo flusso, ma il principio rimane valido anche senza AI.
+
+Se ogni passaggio produce un artefatto chiaro, revisionabile e condivisibile, il sistema diventa più prevedibile, le decisioni più tracciabili e il processo meno dipendente dalla conoscenza implicita delle persone coinvolte.
+
+## Il principio architetturale
+
+Più lavoro su questa migrazione, più mi convinco che il punto centrale non sia il codice generato.
+
+Il valore principale sta nella costruzione di contratti espliciti tra livelli diversi del sistema.
+
+In particolare:
+
+- il backend espone i propri DTO;
+- il CMS espone i propri DTO;
+- un layer di mapping traduce tutto in un ViewModel;
+- la UI conosce esclusivamente quel ViewModel.
+
+In questo modello la presentazione non dipende più direttamente né dal CMS né dagli endpoint applicativi.
+
+Cambiare una query Strapi o modificare un endpoint backend non implica necessariamente modificare il componente che renderizza il contenuto.
+
+## I vantaggi osservati finora
+
+La pipeline è ancora in fase di validazione su un numero limitato di componenti pilota, quindi è troppo presto per parlare di metriche.
+
+Ci sono però alcuni effetti già evidenti:
+
+- **Migrazione incrementale e non "big bang"**: ogni blocco della vecchia app viene ricostruito uno alla volta, con lo stesso metodo, senza dover riscrivere tutto insieme.
+
+- **Confini netti tra dati e presentazione**: la UI non sa più da dove arrivano i dati, i dati non sanno più come vengono mostrati. Meno regressioni, più testabilità.
+
+- **Più contenuto gestibile senza rilasci**: massimizzando la parte CMS-driven su Strapi, chi cura i contenuti aggiorna testi e media senza toccare codice.
+
+- **Consistenza tra componenti**: stessa struttura di cartelle, stessa strategia di fetch, stesse convenzioni di tipizzazione per ogni blocco prodotto.
+
+- **Velocità con controllo**: l'automazione accelera, ma ogni fase è verificabile singolarmente e l'ultima è dedicata esplicitamente al controllo qualità.
+
+- **Conoscenza esplicita, non tribale**: le decisioni architetturali sono scritte in documenti condivisi che gli agenti stessi consultano prima di agire, non solo "nella testa" di chi le ha prese.
+
+## Una riflessione più generale (non solo per il mio caso)
+
+La lezione che sto ricavando da questa esperienza non riguarda Next.js, React o Strapi.
+
+Riguarda il modo in cui affrontiamo sistemi che nel tempo hanno accumulato responsabilità eterogenee nello stesso punto.
+
+Quindi al di là del contesto specifico, il principio di fondo è applicabile a qualunque progetto in cui codice e contenuti/dati eterogenei sono mescolati senza confini chiari.
+
+### 1. Non affidare tutto a un unico agente/prompt generalista
+
+Scomponi il problema in fasi con uno scope stretto e un solo obiettivo ciascuna.
+
+Un agente che deve "capire, decidere, generare e verificare" nello stesso prompt tende a fare compromessi silenziosi su ognuno di questi step.
+
+### 2. Ogni fase produce un artefatto esplicito, non solo una risposta
+
+L'output deve essere qualcosa di concreto e ispezionabile: un documento, uno schema, una struttura dati.
+
+Non "il modello ha capito e ora genera codice".
+
+Se l'artefatto è sbagliato, lo correggi _prima_ che l'errore si propaghi nel codice finale.
+
+### 3. Distingui esplicitamente "cosa varia" da "cosa è stabile"
+
+Nel mio caso:
+
+- dati di backend (stabili, contratto noto)
+- contenuti editoriali (destinati a cambiare spesso)
+
+In altri contesti può essere config vs logica, dati utente vs dati di sistema.
+
+Identificare questa linea di frattura _prima_ di scrivere codice rende il resto del lavoro quasi meccanico.
+
+### 4. Isola il layer che "sa da dove vengono i dati"
+
+Qualunque sia lo stack, la logica di presentazione non dovrebbe sapere se un dato viene da:
+
+- un CMS
+- un'API REST
+- un file di config
+
+Un livello di traduzione esplicito verso un modello unico paga sempre.
+
+### 5. Metti la revisione dentro la pipeline, non come attività separata a fine sprint
+
+Così ogni output viene controllato con lo stesso rigore, indipendentemente da quanta fretta c'è quel giorno.
+
+### 6. Scrivi le decisioni, non tenerle solo in testa
+
+Ogni scelta architetturale ricorrente va documentata in un posto consultabile:
+
+- da un umano nuovo nel team
+- da un agente AI nella fase successiva
+
+È ciò che rende il metodo _ripetibile_, non un'esperienza isolata.
+
+Questo approccio ha senso ovunque serva "fare la stessa cosa, bene, molte volte":
+
+- migrazioni legacy
+- sistemi con contenuti editoriali misti a dati transazionali
+- refactoring estesi
+- processi ripetitivi che beneficiano di una struttura chiara
+
+L'AI ha reso questo processo più veloce da eseguire.
+
+Ma la parte interessante, almeno per me, non è l'automazione.
+
+È il fatto che il codice diventa l'ultimo artefatto della pipeline, non il primo.
+
+Perché prima di generare componenti o scrivere fetch, il problema principale da risolvere è quasi sempre lo stesso:
+
+> Costruire confini chiari tra responsabilità che in passato erano state mescolate.
+
